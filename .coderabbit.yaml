@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+inheritance: true
+
+reviews:
+  profile: assertive
+  request_changes_workflow: true
+  high_level_summary: true
+  poem: false
+  auto_review:
+    enabled: true
+    drafts: false
+  path_instructions:
+    - path: "**/*.{ex,exs}"
+      instructions: |
+        Apply docs/standards/elixir-phoenix-ecto-liveview-svelte.md. Require
+        compact context APIs, canonical domain naming, complete-entity arguments,
+        stable tagged returns, explicit tenant scope, and resource-oriented CRUD.
+        Flag unnecessary wrappers, vague names, and normal failures implemented
+        with exceptions. Direct Repo access is forbidden in web/UI boundaries;
+        do not assume it is forbidden in every focused worker.
+
+    - path: "**/priv/repo/migrations/*.exs"
+      instructions: |
+        Treat PostgreSQL constraints as durable guarantees. Check deliberate
+        nullability/defaults, foreign keys and on_delete, unique/partial indexes,
+        check or exclusion constraints, state design, tenant integrity,
+        concurrency, idempotency, access-path indexes, matching Ecto constraint
+        mappings, and a production-safe migration sequence.
+
+    - path: "**/lib/**/*policy.ex"
+      instructions: |
+        Require Bodyguard actions to match context resource operations, pure
+        decisions over trusted scope and complete resources, SQL tenant scoping,
+        and explicit deny by default. Application callers use Bodyguard.permit/4,
+        permit?/4, or permit!/5 rather than calling authorize/3 directly.
+
+    - path: "**/lib/**/*_controller.ex"
+      instructions: |
+        Prefer Phoenix resources and standard REST CRUD actions. Keep controllers
+        thin and prohibit direct Repo calls, mass assignment, arbitrary verb
+        endpoints, and unstable response/status contracts.
+
+    - path: "**/lib/**/*_live.ex"
+      instructions: |
+        Use resource-oriented CRUD event names, authorize mount/navigation and
+        privileged events, keep assigns bounded, use streams and stable IDs for
+        growing collections, and keep durable work outside the LiveView process.
+
+    - path: "**/lib/**/*_worker.ex"
+      instructions: |
+        Require stable scalar job arguments, idempotency, terminal no-op behavior,
+        current-state reloads, and explicit retry/side-effect semantics. A focused
+        worker may use Repo locally when no existing context owns the invariant,
+        authorization, transaction, or reusable domain contract.
+
+    - path: "**/*.{heex,leex}"
+      instructions: |
+        Require semantic accessible markup, stable DOM identity, safe rendering,
+        labelled controls, keyboard/focus behavior, and established component
+        conventions. Flag raw untrusted content and unnecessary replacement of
+        stateful UI subtrees.
+
+    - path: "**/*.svelte"
+      instructions: |
+        Require TypeScript for new code, canonical resource naming, narrow state
+        ownership, derived values instead of synchronization effects, cleanup of
+        external subscriptions/listeners, stable keyed lists, resource-oriented
+        REST clients, semantic HTML, and resolved accessibility warnings.
+
+    - path: "**/{test,tests}/**/*"
+      instructions: |
+        Require regression coverage where practical. Test public behavior,
+        database constraints independently of changeset validation, authorization,
+        cross-tenant denial, concurrency/idempotency, retries, and error paths.
+
+knowledge_base:
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - "docs/standards/*.md"
